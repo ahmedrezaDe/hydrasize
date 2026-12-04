@@ -86,6 +86,8 @@ document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
     <section id="out" class="out" aria-live="polite"></section>
   </main>
 
+  <aside id="bar" class="bar" aria-hidden="true"></aside>
+
   <footer class="wrap foot">
     <p>Standard bores and rods follow ISO 3320, tube sizes and motors are common catalogue values. Rod buckling uses Euler's formula for a solid steel rod with the free length taken as stroke plus one bore diameter. Line losses use 64/Re for laminar flow and the Blasius friction factor above Re 2300, with an oil density of 870 kg/m³. This is a first-pass sizing tool, not a substitute for the manufacturer's data. Built by <a href="https://github.com/ahmedrezaDe">ahmedrezaDe</a>. <a href="https://github.com/ahmedrezaDe/hydrasize">Source on GitHub</a>.</p>
   </footer>
@@ -244,10 +246,12 @@ function render() {
   try {
     const r = size(state);
     $("#out").innerHTML = results(state, r);
+    $("#bar").innerHTML = `<b>${r.bore ? "Ø" + r.bore : "—"}/Ø${r.rod}</b><b>${r.pump ?? "—"} cm³</b><b>${r.motor ?? "—"} kW</b><b>${r.line ? "Ø" + r.line.diameter : "—"} mm</b>`;
     cutaway(state, r);
   } catch (e) {
     if (!(e instanceof InputError)) throw e;
     anims.forEach((a) => a.cancel());
+    $("#bar").innerHTML = "<b>Check inputs</b>";
     $("#out").innerHTML = `<div class="warn" role="alert"><p>Can't size yet:</p><ul><li>${e.message}</li></ul></div>`;
   }
 }

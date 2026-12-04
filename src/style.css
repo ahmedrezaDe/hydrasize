@@ -68,8 +68,18 @@ dd{margin:0;font-weight:700;text-align:right}
   .key div:nth-child(3){border-left:0}
   .key div:nth-child(n+3){border-top:2px solid var(--ink)}
 }
+.bar{display:none}
+@media (max-width:860px){
+  .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--deep);color:#fff;border-top:4px solid var(--amber);padding:10px 14px;justify-content:space-between;gap:8px;font:800 15px "Public Sans",sans-serif}
+  .bar b{font-weight:800;white-space:nowrap}
+  .foot{padding-bottom:calc(var(--u)*9)}
+  .hero{padding-top:calc(var(--u)*3)}
+  .hero p{font-size:16px}
+  .cut{padding-top:calc(var(--u)*2)}
+  #cutaway{overflow-x:auto;margin:0 calc(var(--u)*-2.4);padding:0 calc(var(--u)*2.4)}
+  #cutaway svg{min-width:620px;max-height:none}
+}
 @media (max-width:480px){
   .r{grid-template-columns:1fr}
   dd{text-align:left}
-  #cutaway svg{max-height:200px}
 }
