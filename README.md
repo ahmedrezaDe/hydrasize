@@ -2,6 +2,8 @@
 
 Size a hydraulic cylinder, pump, motor and pressure line from the load, stroke and cycle time, with a rod buckling check.
 
+**Live:** https://hydrasize.vercel.app
+
 I built this because the sizing steps for a hydraulic cylinder are always the same chain of formulas, and it is easy to get one wrong by hand. It runs entirely in the browser.
 
 ## What it does
